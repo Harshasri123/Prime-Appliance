@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home Appliance Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+  
+    .login-container {
+      max-width: 400px;
+      margin: 40px auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-container h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+      text-align: center;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-container button:hover {
+      background-color: #555;
+    }
+
+    .create-account {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .create-account a {
+      text-decoration: none;
+      color: #0073e6;
+      font-weight: bold;
+    }
+
+    .create-account a:hover {
+      text-decoration: underline;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+    }
+   
+    .front-page {
+      display: none; /* Hidden initially */
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      background-color: #fff;
+      margin: 40px auto;
+      max-width: 800px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .front-page h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .front-page p {
+      font-size: 16px;
+      color: #555;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .front-page button {
+      background-color: #333;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .front-page button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZZAuxuGNbE52c4GiMJK9dcEHhDGwA9syz2Q&s" alt="Logo" style="vertical-align: middle; margin-right: 10px;" />
+    <h1>Home Appliance Store</h1>
+  </header>
+
+   <!-- Login Form Section -->
+   <div class="login-container" id="loginBox">
+    <h2>Login to Your Account</h2>
+    <input type="text" placeholder="Email or Mobile Number" id="userInput" />
+    <input type="password" placeholder="Password" id="passInput" />
+    
+    <button onclick="login()">Login</button>
+    <div class="create-account">
+      <p>New to Prime Appliances? <a href="#" onclick="createAccount()">Create your Prime account</a></p>
+    </div>
+    <div id="message"></div>
+  </div>
+
+  <!-- Welcome Section -->
+  <section class="front-page" id="welcomePage">
+    <h2>Welcome to Prime Appliances</h2>
+    <p>Welcome to Prime Appliances, your trusted destination for high-quality home solutions. 
+      We bring you a curated range of top-performing appliances that redefine modern living.
+      Our products are built with cutting-edge technology for maximum efficiency.
+      Each appliance is tested for durability, ensuring long-term performance.
+      From sleek refrigerators to smart washing machines, we’ve got it all.
+      Energy efficiency is at the core of every design, helping you save on bills.
+      Prime Appliances are crafted to blend seamlessly into every modern home.
+      We prioritize quality, performance, and reliability above all else.
+      Enjoy smart features that simplify your daily routines effortlessly.
+      Our products are user-friendly, stylish, and made with premium materials.
+      Customers love the longevity and easy maintenance of our appliances.
+      We offer a wide range of sizes and styles to match every need.
+      From compact kitchens to spacious homes, we have the right fit.
+      All our products meet the highest safety and environmental standards
+      Experience noise-free, hassle-free operation every day.
+      We take pride in our after-sales support and customer satisfaction.
+      Thousands of happy customers trust Prime for their household needs.
+      Your comfort, convenience, and peace of mind are our priorities.
+      With Prime, smart living is just one appliance away.
+    </p>
+    <button onclick="location.href='products.html'">Explore Products</button>
+  </section>
+
+  <script>
+    function createAccount() {
+      const emailOrPhone = prompt("Enter your Email or Mobile Number:");
+      const password = prompt("Create a Password:");
+
+      if (emailOrPhone && password) {
+        localStorage.setItem("userEmailOrPhone", emailOrPhone);
+        localStorage.setItem("userPassword", password);
+        document.getElementById("message").innerHTML = "<p class='success'>Account created successfully! Please log in.</p>";
+      } else {
+        document.getElementById("message").innerHTML = "<p class='error'>Please enter valid details.</p>";
+      }
+    }
+
+    
+    function login() {
+  const input = document.getElementById("userInput").value;
+  const password = document.getElementById("passInput").value;
+
+  const storedUser = localStorage.getItem("userEmailOrPhone");
+  const storedPass = localStorage.getItem("userPassword");
+
+  if (input === storedUser && password === storedPass) {
+    // Hide login box
+    document.getElementById("loginBox").style.display = "none";
+    // Show welcome page
+    document.getElementById("welcomePage").style.display = "flex";
+  } else {
+    document.getElementById("message").innerHTML = "<p class='error'>Invalid credentials. Please try again.</p>";
+  }
+}
+
+  </script>
+</body>
+</html>
+
+

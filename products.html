@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products - Prime Appliances</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+    }
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .search-container {
+      text-align: center;
+      margin: 20px;
+    }
+    #search-input {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      max-height: 300px;
+      background: #fff;
+    }
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+    .price {
+      color: green;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .top-icons {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  background: #fff;
+}
+.top-icons div {
+  background: #ffe;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: #fff;
+}
+.search-bar input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.search-icons {
+  display: flex;
+  gap: 10px;
+  margin-left: 10px;
+  font-size: 20px;
+}
+
+.location {
+  background-color: #f2f2f2;
+  padding: 8px 15px;
+  font-size: 14px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  border-top: 1px solid #ccc;
+  z-index: 1000;
+}
+.bottom-nav div {
+  font-size: 12px;
+  text-align: center;
+  color: #333;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Explore Our Products</h1>
+  </header>
+
+  <!-- Search bar -->
+  <div class="search-container">
+    <input type="text" id="search-input" placeholder="Search products..." />
+  </div>
+
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+  <div>🏠<br>Home</div>
+  <div>👤<br>You</div>
+  <div>🛒<br>Cart</div>
+  <div>☰<br>Menu</div>
+  <div>🤖<br>Rufus</div>
+</div>
+
+
+  <div class="container" id="appliance-list"></div>
+
+  <script>
+    const appliances = [
+      { name: "Refrigerator", image: "https://tiimg.tistatic.com/fp/1/007/739/samsung-2-star-inverter-frost-free-double-door-refrigerator-for-domestic-use-064.jpg", price: "₹25,000", description: "Double door fridge with inverter technology." },
+      { name: "Air Conditioner", image: "https://cdn.pixabay.com/photo/2021/09/08/07/20/air-conditioner-6605973_640.jpg", price: "₹35,000", description: "1.5 Ton Split AC with 5 star rating." },
+      { name: "Washing Machine", image: "https://www.lg.com/content/dam/channel/wcms/in/images/washing-machines/fhm1408bdl_alsqeil_eail_in_c/gallery/FHM1408BDL-Washing-Machines-Front-View-D-01-v1.jpg", price: "₹18,000", description: "Fully automatic front load washing machine." },
+      { name: "Chimney", image: "https://urbangizmos.in/wp-content/uploads/2024/07/MAINZ-DHC-60-1.jpg", price: "₹9,000", description: "Wall mounted chimney with auto clean." },
+      { name: "Mixer", image: "https://m.media-amazon.com/images/I/71mL2bdyRdL.jpg", price: "₹2,500", description: "3 jar mixer grinder for daily use." },
+      { name: "Grinder", image: "https://masterindia.in/cdn/shop/files/ultimaAmazonListing_1__5.jpg?v=1736758183&width=4500", price: "₹3,500", description: "Wet grinder with stainless steel drum." },
+      { name: "Microwave Oven", image: "https://res.cloudinary.com/sharp-consumer-eu/image/fetch/w_3000,f_auto/https://s3.infra.brandquad.io/accounts-media/SHRP/DAM/origin/d3d2f8d6-b720-11ec-89c9-6a44d5834fc0.jpg", price: "₹7,000", description: "Convection microwave oven with grill." },
+      { name: "Water Purifier", image: "https://www.kent.co.in/images/water-purifiers/ro/mobile-banner-pristine-uv.png", price: "₹10,000", description: "RO+UV water purifier with storage tank." },
+      { name: "Vacuum Cleaner", image: "https://dolphy.in/blog/media/mceu_13311285211738132846390.jpg", price: "₹6,000", description: "Handheld and upright vacuum cleaner." },
+      { name: "Induction Cooktop", image: "https://s.yimg.com/lo/api/res/1.2/InmSEEfoW5mIUfHQCP3qOg--/YXBwaWQ9ZWNfaG9yaXpvbnRhbDtoPTQwMDtzcz0xO3c9NDAw/https://m.media-amazon.com/images/I/410WFca9JuL.SL500.jpg", price: "₹2,000", description: "Portable induction cooktop with timer." },
+      { name: "Electric Kettle", image: "https://m.media-amazon.com/images/I/61RxcY0R52S.SX679.jpg", price: "₹1,200", description: "Compact electric kettle for fast water boiling." },
+      { name: "Toaster", image: "https://media.istockphoto.com/id/147019976/photo/silver-toaster.jpg?s=612x612&w=0&k=20&c=Qb51L_qhfk5nKAsxSdnQyJFFTXXkQofRncB5YX1JO_o=", price: "₹1,500", description: "2-slice pop-up toaster with browning control." },
+      { name: "Coffee Maker", image: "https://glenindia.com/cdn/shop/products/1_59f04f79-cb58-4b08-9547-07702fcc49a1_700x700.jpg?v=1672308229", price: "₹3,000", description: "Automatic drip coffee maker for home use." },
+      { name: "Iron Box (Clothes Iron)", image: "https://nandilathgmart.com/wp-content/uploads/2019/07/iron_box_philips_gc181_1-25d.jpg", price: "₹900", description: "Non-stick dry iron for smooth ironing." },
+      { name: "Water Heater (Geyser)", image: "https://thomsonhome.in//wp-content/uploads/2025/03/WGYGG3XTEYGHKZBH.webp", price: "₹5,500", description: "Electric wall-mounted water heater for bathrooms." },
+      { name: "Room Heater", image: "https://rukminim3.flixcart.com/image/850/1000/xif0q/room-heater/i/o/c/-original-imah9echm32wzzrt.jpeg?q=90&crop=false", price: "₹2,200", description: "Portable room heater with adjustable thermostat." },
+      { name: "Electric Grill", image: "https://m.media-amazon.com/images/I/81vzJ4tqMaL.AC_UF894,1000_QL80.jpg", price: "₹2,599", description: "Indoor electric grill for meats and veggies." },
+      { name: "Fan",image:"https://cdn.pixabay.com/photo/2020/11/30/03/17/fan-5789660_1280.jpg",price:"₹3,599",description:" offering powerful airflow with minimal noise for a peaceful sleep environment. "}
+      { name:"Electric hair dryer",image:"https://5.imimg.com/data5/BP/XD/MY-21201910/electric-hair-dryer-500x500.jpg",price:"₹2,200",description:"Owing to our experts and rich industrial knowledge, we are keenly successful bin presenting Electric Hair Dryer. We offer these at reasonable rates."},
+      
+    ];
+
+    const container = document.getElementById("appliance-list");
+    const searchInput = document.getElementById("search-input");
+
+    function displayAppliances(filteredAppliances) {
+      container.innerHTML = ""; // Clear old items
+      filteredAppliances.forEach(appliance => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${appliance.image}" alt="${appliance.name}" />
+          <h3>${appliance.name}</h3>
+          <p>${appliance.description}</p>
+          <div class="price">${appliance.price}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.toLowerCase();
+      const filtered = appliances.filter(a =>
+        a.name.toLowerCase().includes(query) ||
+        a.description.toLowerCase().includes(query)
+      );
+      displayAppliances(filtered);
+    });
+
+    // Initial render
+    displayAppliances(appliances);
+  </script>
+</body>
+</html>

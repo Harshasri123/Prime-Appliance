@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Appliances</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding-bottom: 80px;
+      background: #f5f5f5;
+    }
+
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card, .product-card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .card img, .product-card img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      max-height: 300px;
+      background: #fff;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: white;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .nav-btn img {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 4px;
+    }
+
+    .section { padding: 20px; }
+    .button-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .button-group button {
+      padding: 10px 20px;
+      border: none;
+      background: #333;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .product-row {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+    }
+
+    .product-card {
+      min-width: 150px;
+      text-align: center;
+    }
+
+    .product-card img {
+      height: 150px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Explore Our Products</h1>
+  </header>
+
+  <div id="main-content" class="container"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="loadProducts()">
+      <img src="https://img.icons8.com/ios-filled/50/home.png" alt="Home" />
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" onclick="showYouSection()">
+      <img src="https://img.icons8.com/ios-filled/50/user.png" alt="You" />
+      <span>You</span>
+    </button>
+    <button class="nav-btn">
+      <img src="https://img.icons8.com/ios-filled/50/shopping-cart.png" alt="Cart" />
+      <span>Cart</span>
+    </button>
+    <button class="nav-btn">
+      <img src="https://img.icons8.com/ios-filled/50/menu.png" alt="Menu" />
+      <span>Menu</span>
+    </button>
+    <button class="nav-btn">
+      <img src="https://img.icons8.com/ios-filled/50/bot.png" alt="Rufus" />
+      <span>Rufus</span>
+    </button>
+  </nav>
+
+  <script>
+    const container = document.getElementById("main-content");
+
+    const appliances = [ /* keep your product array here like before */ ];
+
+    function loadProducts() {
+      document.querySelector('header h1').textContent = "Explore Our Products";
+      container.className = "container";
+      container.innerHTML = "";
+      appliances.forEach(appliance => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${appliance.image}" alt="${appliance.name}" />
+          <h3>${appliance.name}</h3>
+          <p>${appliance.description}</p>
+          <div class="price">${appliance.price}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function showYouSection() {
+      document.querySelector('header h1').textContent = "Hello, Harshasri";
+      container.className = "section";
+      container.innerHTML = `
+        <div class="button-group">
+          <button>Orders</button>
+          <button>Buy Again</button>
+          <button>Account</button>
+          <button>Lists</button>
+        </div>
+
+        <div class="section-title">
+          <h2>Your Orders</h2>
+          <a href="#">See all</a>
+        </div>
+        <div class="product-row">
+          <div class="product-card"><img src="https://m.media-amazon.com/images/I/71Gv1eUHeXL._SY606_.jpg" alt="Boots" /></div>
+          <div class="product-card"><img src="https://m.media-amazon.com/images/I/51l9oMLh-BL._SX679_.jpg" alt="Sweater" /></div>
+        </div>
+
+        <div class="section-title">
+          <h2>Buy Again</h2>
+          <a href="#">See all</a>
+        </div>
+        <div class="product-row">
+          <div class="product-card"><img src="https://m.media-amazon.com/images/I/41vskNwTGZL._SX300_SY300_QL70_FMwebp_.jpg" alt="Lip Balm" /></div>
+        </div>
+
+        <div class="section-title">
+          <h2>Keep Shopping For</h2>
+          <a href="#">Browsing history</a>
+        </div>
+        <div class="product-row">
+          <div class="product-card"><img src="https://m.media-amazon.com/images/I/81ZnSglN5tL._AC_UL480_FMwebp_QL65_.jpg" alt="Jewellery" /></div>
+          <div class="product-card"><img src="https://m.media-amazon.com/images/I/51TWQZLvYzL._SX679_.jpg" alt="Tights" /></div>
+          <div class="product-card"><img src="https://m.media-amazon.com/images/I/61vLK6ZzJzL._SX679_.jpg" alt="Serum" /></div>
+        </div>
+      `;
+    }
+
+    // Load products by default on first load
+    loadProducts();
+  </script>
+</body>
+</html>
